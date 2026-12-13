@@ -1,0 +1,845 @@
+```html
+<!-- ... existing code ... -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ನಮ್ಮ ಗ್ರಾಮ (Namma Grama) - ಹಳ್ಳಿಯಿಂದ ನಗರದವರೆಗೆ ನೇರ ಮಾರುಕಟ್ಟೆ</title>
+    <!-- PWA App Meta Tags for Mobile Home Screen Install -->
+    <meta name="theme-color" content="#064e3b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ನಮ್ಮ ಗ್ರಾಮ">
+    <link id="pwaManifestLink" rel="manifest" href="">
+    <script src="https://cdn.tailwindcss.com"></script>
+<!-- ... existing code ... -->
+    <style>
+        body { 
+            font-family: 'Noto Sans Kannada', sans-serif; 
+            background-color: #f2f7f3;
+            background-image: radial-gradient(#d1fae5 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes pulse-border {
+            0%, 100% { border-color: #f59e0b; box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); }
+            50% { border-color: #d97706; box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+        }
+        .featured-card { animation: pulse-border 2.5s infinite; }
+    </style>
+</head>
+<body class="text-gray-800 pb-20">
+
+    <!-- Super Brand Header: ನಮ್ಮ ಗ್ರಾಮ (Namma Grama) -->
+    <header class="bg-gradient-to-br from-emerald-950 via-green-900 to-teal-900 text-white shadow-xl sticky top-0 z-40 border-b-2 border-amber-400/60">
+        <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Logo & Name -->
+            <div class="flex items-center space-x-3">
+                <!-- Custom Village Attraction SVG Logo for ನಮ್ಮ ಗ್ರಾಮ -->
+                <div class="w-13 h-13 rounded-2xl bg-gradient-to-tr from-amber-400 via-yellow-300 to-emerald-400 p-0.5 shadow-lg shrink-0">
+                    <div class="w-full h-full bg-emerald-950 rounded-[14px] flex items-center justify-center relative overflow-hidden p-1">
+                        <svg viewBox="0 0 64 64" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Morning Village Sun -->
+                            <circle cx="44" cy="18" r="8" fill="#FBBF24"/>
+                            <!-- Green Village Hills -->
+                            <path d="M4 46C14 32 28 32 40 46H4Z" fill="#059669"/>
+                            <path d="M24 46C36 30 50 30 60 46H24Z" fill="#10B981"/>
+                            <!-- Village Home / Hut -->
+                            <path d="M16 44V35L23 29L30 35V44H16Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+                            <path d="M14 36L23 28L32 36" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="21" y="38" width="4" height="6" fill="#92400E"/>
+                            <!-- Green Crop / Sprout -->
+                            <path d="M44 45V33M44 38C39 38 36 34 36 30C40 30 44 33 44 38ZM44 36C49 36 52 32 52 28C48 28 44 31 44 36Z" fill="#34D399" stroke="#ECFDF5" stroke-width="1.2"/>
+                            <!-- Golden Path -->
+                            <path d="M6 48H58" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xl sm:text-2xl font-black tracking-tight bg-gradient-to-r from-white via-amber-100 to-amber-300 bg-clip-text text-transparent">
+                            ನಮ್ಮ ಗ್ರಾಮ
+                        </h1>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider bg-amber-400 text-emerald-950 px-2 py-0.5 rounded-md shadow-xs">
+                            Namma Grama
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-0.5">
+                        <span class="inline-flex items-center gap-1 text-[11px] bg-emerald-900/90 text-emerald-200 px-2 py-0.5 rounded-full border border-emerald-500/40">
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-ping"></span> ಲೈವ್ ಸಂತೆ
+                        </span>
+                        <p class="text-xs text-emerald-100 font-medium">ನಮ್ಮ ಹಳ್ಳಿಯಿಂದ ನಗರದವರೆಗೆ ನೇರ ವ್ಯಾಪಾರ</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2">
+                <button id="installAppBtn" onclick="triggerInstallApp()" class="bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold px-3 py-2.5 rounded-xl text-xs flex items-center gap-1.5 shadow-md transition">
+                    <i class="fa-solid fa-download"></i> <span>ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್</span>
+                </button>
+                <button onclick="openBannerModal()" class="hidden md:flex bg-emerald-900/90 hover:bg-emerald-950 text-amber-300 border border-amber-400/50 font-semibold px-3 py-2.5 rounded-xl text-xs items-center gap-1.5 transition">
+                    <i class="fa-solid fa-crown"></i> ಬ್ರ್ಯಾಂಡ್ ಜಾಹೀರಾತು
+                </button>
+                <button onclick="openModal('free')" class="bg-white hover:bg-emerald-50 text-emerald-900 font-bold px-3.5 py-2.5 rounded-xl shadow-md flex items-center space-x-1.5 transition transform active:scale-95 text-xs sm:text-sm border border-emerald-200">
+                    <i class="fa-solid fa-circle-plus text-emerald-600"></i>
+                    <span>ಉಚಿತ ಪೋಸ್ಟ್</span>
+                </button>
+                <button onclick="openModal('featured')" class="bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-500 hover:to-yellow-600 text-gray-950 font-extrabold px-3.5 py-2.5 rounded-xl shadow-md flex items-center space-x-1.5 transition transform active:scale-95 text-xs sm:text-sm">
+                    <i class="fa-solid fa-star text-amber-900"></i>
+                    <span>ಪ್ರೀಮಿಯಂ</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search & Village/Town/City Filter Bar -->
+        <div class="max-w-5xl mx-auto px-4 pb-3.5 space-y-2.5">
+            <!-- Search Input -->
+            <div class="relative w-full">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-400"></i>
+                <input type="text" id="searchInput" onkeyup="filterListings()" placeholder="ಹುಡುಕಿ: ತೆಂಗಿನ ಸಸಿ, ಹಸು, ತರಕಾರಿ, ಹಾಲು, ಟ್ರ್ಯಾಕ್ಟರ್, ಸೇವೆಗಳು..." class="w-full pl-10 pr-4 py-2.5 rounded-xl text-gray-800 bg-white/95 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm shadow-inner">
+            </div>
+
+            <!-- Taluk, Gram Panchayat & Radius Filter Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <!-- Taluk Selector -->
+                <div class="relative">
+                    <select id="talukFilter" onchange="onTalukChange()" class="w-full py-2.5 px-3 rounded-xl text-gray-800 bg-white/95 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner">
+                        <option value="all">🏛️ ಎಲ್ಲಾ ತಾಲೂಕು (All Taluks)</option>
+                        <option value="ತಿಪಟೂರು">ತಿಪಟೂರು ತಾಲೂಕು (Tiptur)</option>
+                        <option value="ಗುಬ್ಬಿ">ಗುಬ್ಬಿ ತಾಲೂಕು (Gubbi)</option>
+                        <option value="ತುಮಕೂರು">ತುಮಕೂರು ತಾಲೂಕು (Tumakuru)</option>
+                        <option value="ಕುಣಿಗಲ್">ಕುಣಿಗಲ್ ತಾಲೂಕು (Kunigal)</option>
+                        <option value="ಚಿಕ್ಕನಾಯಕನಹಳ್ಳಿ">ಚಿಕ್ಕನಾಯಕನಹಳ್ಳಿ (C.N. Halli)</option>
+                        <option value="ಇತರೆ">ಇತರೆ ತಾಲೂಕು</option>
+                    </select>
+                </div>
+
+                <!-- Gram Panchayat / Village Selector -->
+                <div class="relative">
+                    <select id="panchayatFilter" onchange="filterListings()" class="w-full py-2.5 px-3 rounded-xl text-gray-800 bg-white/95 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner">
+                        <option value="all">🏘️ ಎಲ್ಲಾ ಗ್ರಾಮ ಪಂಚಾಯಿತಿ / ಊರು</option>
+                        <option value="ಪರ್ವಗೊಂಡನಹಳ್ಳಿ">ಪರ್ವಗೊಂಡನಹಳ್ಳಿ (ತಿಪಟೂರು)</option>
+                        <option value="ನೊಣವಿನಕೆರೆ">ನೊಣವಿನಕೆರೆ ಗ್ರಾ.ಪಂ</option>
+                        <option value="ಹೊನ್ನವಳ್ಳಿ">ಹೊನ್ನವಳ್ಳಿ ಗ್ರಾ.ಪಂ</option>
+                        <option value="ಕಿಬ್ಬನಹಳ್ಳಿ">ಕಿಬ್ಬನಹಳ್ಳಿ ಗ್ರಾ.ಪಂ</option>
+                        <option value="ಚೇಳೂರು">ಚೇಳೂರು ಗ್ರಾ.ಪಂ (ಗುಬ್ಬಿ)</option>
+                        <option value="ನಿಟ್ಟೂರು">ನಿಟ್ಟೂರು ಗ್ರಾ.ಪಂ (ಗುಬ್ಬಿ)</option>
+                        <option value="ಕಡಬ">ಕಡಬ ಗ್ರಾ.ಪಂ (ಗುಬ್ಬಿ)</option>
+                        <option value="ತುಮಕೂರು ನಗರ">ತುಮಕೂರು ನಗರ</option>
+                    </select>
+                </div>
+
+                <!-- Radius / Distance Extend Selector (1km, 2km, 3km...) -->
+                <div class="relative">
+                    <select id="radiusFilter" onchange="filterListings()" class="w-full py-2.5 px-3 rounded-xl text-emerald-950 bg-amber-300 font-extrabold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-white shadow-inner">
+                        <option value="all">📍 ಸುತ್ತಮುತ್ತಲಿನ ವ್ಯಾಪ್ತಿ: ಎಲ್ಲಾ ದೂರ</option>
+                        <option value="1">📍 1 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (1 km)</option>
+                        <option value="2">📍 2 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (2 km)</option>
+                        <option value="3">📍 3 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (3 km)</option>
+                        <option value="5">📍 5 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (5 km)</option>
+                        <option value="10">📍 10 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (10 km)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Quick 1km, 2km, 3km Village Extend Pills -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+                <span class="text-[11px] text-amber-200 font-bold whitespace-nowrap mr-1">ತ್ವರಿತ ದೂರ ವಿಸ್ತರಣೆ:</span>
+                <button type="button" onclick="setRadiusQuick('all', this)" class="rad-pill bg-amber-400 text-emerald-950 font-extrabold text-[11px] px-2.5 py-1 rounded-full whitespace-nowrap transition">ಎಲ್ಲಾ</button>
+                <button type="button" onclick="setRadiusQuick('1', this)" class="rad-pill bg-emerald-900/80 hover:bg-emerald-800 text-white font-bold text-[11px] px-2.5 py-1 rounded-full border border-emerald-600/60 whitespace-nowrap transition">1 ಕಿ.ಮೀ</button>
+                <button type="button" onclick="setRadiusQuick('2', this)" class="rad-pill bg-emerald-900/80 hover:bg-emerald-800 text-white font-bold text-[11px] px-2.5 py-1 rounded-full border border-emerald-600/60 whitespace-nowrap transition">2 ಕಿ.ಮೀ</button>
+                <button type="button" onclick="setRadiusQuick('3', this)" class="rad-pill bg-emerald-900/80 hover:bg-emerald-800 text-white font-bold text-[11px] px-2.5 py-1 rounded-full border border-emerald-600/60 whitespace-nowrap transition">3 ಕಿ.ಮೀ</button>
+                <button type="button" onclick="setRadiusQuick('5', this)" class="rad-pill bg-emerald-900/80 hover:bg-emerald-800 text-white font-bold text-[11px] px-2.5 py-1 rounded-full border border-emerald-600/60 whitespace-nowrap transition">5 ಕಿ.ಮೀ</button>
+                <button type="button" onclick="setRadiusQuick('10', this)" class="rad-pill bg-emerald-900/80 hover:bg-emerald-800 text-white font-bold text-[11px] px-2.5 py-1 rounded-full border border-emerald-600/60 whitespace-nowrap transition">10 ಕಿ.ಮೀ</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Brand Reach Banner (Village -> Town -> City) & App Install Strip -->
+    <div class="max-w-5xl mx-auto px-4 pt-3.5 space-y-3">
+        <!-- Village Attraction Welcome Hero Card -->
+        <div class="bg-gradient-to-r from-emerald-800 via-green-800 to-teal-800 text-white rounded-2xl p-4 shadow-md border border-emerald-600/50 relative overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 relative z-10">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1.5">
+                        <span>🌾 ನಮ್ಮ ಹಳ್ಳಿ • ನಮ್ಮ ಹೆಮ್ಮೆ • ನಮ್ಮ ಮಾರುಕಟ್ಟೆ</span>
+                    </div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-white leading-snug">
+                        ನಮ್ಮ ಗ್ರಾಮ ಆಪ್‌ಗೆ ಸುಸ್ವಾಗತ! ಸುತ್ತಮುತ್ತಲಿನ 1, 2, 3 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿಯಲ್ಲಿ ಏನಿದೆ ಎಂದು ತಕ್ಷಣ ನೋಡಿ.
+                    </h2>
+                    <p class="text-xs text-emerald-100 mt-1">
+                        ನಿಮ್ಮ ನರ್ಸರಿ ಗಿಡಗಳು, ಹಸು, ಹಾಲು, ತರಕಾರಿ ಅಥವಾ ಟ್ರ್ಯಾಕ್ಟರ್ ಸೇವೆಯನ್ನು ಉಚಿತವಾಗಿ ಪೋಸ್ಟ್ ಮಾಡಿ ನೇರವಾಗಿ ಗ್ರಾಹಕರಿಗೆ ತಲುಪಿಸಿ.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                    <button onclick="triggerInstallApp()" class="flex-1 sm:flex-initial bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-cloud-arrow-down"></i> <span>ಆಪ್ ಡೌನ್‌ಲೋಡ್</span>
+                    </button>
+                    <button onclick="shareAppWhatsApp()" class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs px-3.5 py-2.5 rounded-xl shadow flex items-center gap-1.5 transition whitespace-nowrap">
+                        <i class="fa-brands fa-whatsapp text-sm"></i> <span>ಶೇರ್ ಮಾಡಿ</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white border border-emerald-200 rounded-2xl px-4 py-2.5 shadow-xs flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600">
+            <div class="flex items-center gap-2 font-semibold text-emerald-900">
+                <span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-md">🌾 ಹಳ್ಳಿ</span>
+                <i class="fa-solid fa-arrow-right text-amber-500"></i>
+                <span class="bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-md">🏘️ ಪಟ್ಟಣ</span>
+                <i class="fa-solid fa-arrow-right text-amber-500"></i>
+                <span class="bg-blue-100 text-blue-900 px-2.5 py-0.5 rounded-md">🏙️ ನಗರ</span>
+                <span class="hidden sm:inline text-gray-500 font-normal ml-1">— ಮಧ್ಯವರ್ತಿಗಳಿಲ್ಲದೆ ನೇರ ಸಂಪರ್ಕ</span>
+            </div>
+            <div class="text-[11px] font-bold text-emerald-700">
+                <i class="fa-solid fa-shield-halved text-amber-500 mr-1"></i> ನಮ್ಮ ಗ್ರಾಮ ನಂಬಿಕಸ್ಥ ಬ್ರ್ಯಾಂಡ್
+            </div>
+        </div>
+    </div>
+
+    <!-- Sponsored Local Business Banner -->
+<!-- ... existing code ... -->
+    <!-- Main Listings Grid -->
+    <main class="max-w-5xl mx-auto px-4 mt-3">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+            <h2 class="text-lg font-bold text-gray-800" id="resultsCount">ಲಭ್ಯವಿರುವ ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಸೇವೆಗಳು</h2>
+            <div class="flex items-center gap-2">
+                <span id="liveStatusText" class="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full font-semibold">
+                    <i class="fa-solid fa-bolt text-amber-500"></i> ನಮ್ಮ ಗ್ರಾಮ ಲೈವ್ ನೆಟ್‌ವರ್ಕ್
+                </span>
+            </div>
+        </div>
+
+        <!-- Grid Container -->
+<!-- ... existing code ... -->
+    <!-- Brand Footer -->
+    <footer class="max-w-5xl mx-auto px-4 mt-12 pt-6 border-t border-emerald-200 text-center text-xs text-gray-600">
+        <div class="flex items-center justify-center gap-2 font-extrabold text-emerald-900 text-sm mb-1">
+            <span>🌾 ನಮ್ಮ ಗ್ರಾಮ (Namma Grama)</span>
+            <span class="text-amber-500">•</span>
+            <span>ಹಳ್ಳಿಯಿಂದ ನಗರದವರೆಗೆ</span>
+        </div>
+        <p>ರೈತರು, ನರ್ಸರಿಗಳು, ಪಶುಪಾಲಕರು ಮತ್ತು ಗ್ರಾಹಕರ ನೇರ ಸಂಪರ್ಕ ವೇದಿಕೆ</p>
+        <p class="mt-1">ಸಹಾಯವಾಣಿ & ಜಾಹೀರಾತು ಸಂಪರ್ಕ: <a href="tel:9591649831" class="text-emerald-700 font-bold underline">9591649831</a></p>
+    </footer>
+
+    <!-- Add New Item Modal -->
+    <div id="addModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative my-8">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-xl font-bold text-emerald-900 flex items-center gap-2">
+                    <i class="fa-solid fa-bullhorn text-amber-500"></i> ನಮ್ಮ ಗ್ರಾಮ: ಹೊಸ ಜಾಹೀರಾತು ಸೇರಿಸಿ
+                </h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">&times;</button>
+            </div>
+<!-- ... existing code ... -->
+                        <!-- Dynamic QR Code Scanner & UPI Copy Box -->
+                        <div class="bg-white p-3 rounded-xl border border-amber-300 flex flex-col sm:flex-row items-center gap-3">
+                            <div class="bg-white p-1.5 rounded-lg border-2 border-emerald-600 shrink-0 shadow-xs text-center">
+                                <img id="upiQrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi%3A%2F%2Fpay%3Fpa%3Dchethanps1%40ybl%26pn%3DNammaGrama%26am%3D49%26cu%3DINR" alt="UPI QR Scanner" class="w-28 h-28 mx-auto rounded" onerror="this.src='https://placehold.co/130x130/10b981/ffffff?text=Scan+UPI+QR'">
+                                <span class="text-[10px] font-bold text-emerald-800 block mt-1">ಸ್ಕ್ಯಾನ್ ಮಾಡಿ (Scan QR)</span>
+                            </div>
+<!-- ... existing code ... -->
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeModal()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 rounded-xl transition">ರದ್ದುಮಾಡಿ</button>
+                    <button type="submit" id="submitBtn" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl shadow-md transition">ನಮ್ಮ ಗ್ರಾಮದಲ್ಲಿ ಪ್ರಕಟಿಸಿ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Banner Ad Inquiry Modal -->
+    <div id="bannerModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-lg font-bold text-amber-800 flex items-center gap-2">
+                    <i class="fa-solid fa-crown text-amber-500"></i> ನಮ್ಮ ಗ್ರಾಮ ಬ್ರ್ಯಾಂಡ್ ಜಾಹೀರಾತು
+                </h3>
+                <button onclick="closeBannerModal()" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">&times;</button>
+            </div>
+            <p class="text-sm text-gray-600 mb-3">
+                ನಿಮ್ಮ ಗೊಬ್ಬರದ ಅಂಗಡಿ, ಪಶು ಆಹಾರ ಕೇಂದ್ರ, ನರ್ಸರಿ ಅಥವಾ ವ್ಯಾಪಾರವನ್ನು ನಮ್ಮ ತಾಲೂಕು ಮತ್ತು ಗ್ರಾಮ ಪಂಚಾಯಿತಿಯ ಸಾವಿರಾರು ರೈತರಿಗೆ ತಲುಪಿಸಿ!
+            </p>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs space-y-1.5 mb-4">
+                <p class="font-bold text-amber-900">ಬ್ಯಾನರ್ ಜಾಹೀರಾತು ದರ: ₹499 / ತಿಂಗಳಿಗೆ</p>
+                <p class="text-gray-700">• ಆಪ್‌ನ ಮೇಲ್ಭಾಗದಲ್ಲಿ ನಿರಂತರವಾಗಿ ಕಾಣಿಸುತ್ತದೆ.</p>
+                <p class="text-gray-700">• ನೇರವಾಗಿ ನಿಮ್ಮ ಅಂಗಡಿಗೆ ಕರೆ ಮಾಡುವ ಬಟನ್ ಇರುತ್ತದೆ.</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="closeBannerModal()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 rounded-xl text-sm">ಮುಚ್ಚಿ</button>
+                <a href="https://wa.me/919591649831?text=ನಮಸ್ಕಾರ,%20ನಮ್ಮ%20ಅಂಗಡಿ/ಬ್ರ್ಯಾಂಡ್%20ಜಾಹೀರಾತನ್ನು%20ನಮ್ಮ%20ಗ್ರಾಮ%20ಆಪ್‌ನಲ್ಲಿ%20ಹಾಕಲು%20ಬಯಸುತ್ತೇವೆ." target="_blank" class="flex-1 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold py-2.5 rounded-xl text-sm text-center flex items-center justify-center gap-1.5 shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-base"></i> ವಾಟ್ಸಾಪ್ ಸಂಪರ್ಕ
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Install Guide Modal (For Chrome / iPhone Users) -->
+    <div id="installGuideModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-lg font-bold text-emerald-900 flex items-center gap-2">
+                    <i class="fa-solid fa-mobile-screen-button text-emerald-600"></i> ನಮ್ಮ ಗ್ರಾಮ ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ವಿಧಾನ
+                </h3>
+                <button onclick="closeInstallGuide()" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">&times;</button>
+            </div>
+            <div class="space-y-3 text-sm text-gray-700">
+                <p class="font-semibold text-emerald-800">ನಿಮ್ಮ ಮೊಬೈಲ್‌ನಲ್ಲಿ ಈ ಆಪ್ ಅನ್ನು 2 ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು:</p>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-2 text-xs">
+                    <p><strong>1. Android (Chrome ಬ್ರೌಸರ್):</strong> ಬಲಭಾಗದ ಮೇಲ್ಭಾಗದಲ್ಲಿರುವ <strong>⋮ (3 ಚುಕ್ಕೆಗಳು)</strong> ಒತ್ತಿ ➔ <strong>"Add to Home screen"</strong> ಅಥವಾ <strong>"Install app"</strong> ಆಯ್ಕೆ ಮಾಡಿ.</p>
+                    <p><strong>2. iPhone (Safari):</strong> ಕೆಳಭಾಗದಲ್ಲಿರುವ <strong>Share (⬆️)</strong> ಬಟನ್ ಒತ್ತಿ ➔ <strong>"Add to Home Screen"</strong> ಒತ್ತಿ.</p>
+                </div>
+                <p class="text-xs text-gray-500">ಇದರಿಂದ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ <strong>ನಮ್ಮ ಗ್ರಾಮ (Namma Grama)</strong> ಲೋಗೋ ಸಹಿತ ಆಪ್ ಐಕಾನ್ ಸಿದ್ಧವಾಗುತ್ತದೆ!</p>
+            </div>
+            <div class="mt-5 flex gap-2">
+                <button onclick="closeInstallGuide()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-sm">ಸರಿ, ಅರ್ಥವಾಯಿತು</button>
+            </div>
+        </div>
+    </div>
+<!-- ... existing code ... -->
+        let currentUser = null;
+        let deferredInstallPrompt = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'nammagrama-market';
+        const ADMIN_UPI = 'chethanps1@ybl';
+
+        // Setup Dynamic PWA Web App Manifest for Chrome / Android Home Screen Install
+        (function setupPwaManifest() {
+            try {
+                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#064e3b"/><circle cx="132" cy="54" r="24" fill="#FBBF24"/><path d="M12 138C42 96 84 96 120 138H12Z" fill="#059669"/><path d="M72 138C108 90 150 90 180 138H72Z" fill="#10B981"/><path d="M48 132V105L69 87L90 105V132H48Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="4"/><path d="M18 144H174" stroke="#FBBF24" stroke-width="9" stroke-linecap="round"/></svg>`;
+                const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+                const manifest = {
+                    name: "ನಮ್ಮ ಗ್ರಾಮ (Namma Grama) - ಸ್ಥಳೀಯ ಮಾರುಕಟ್ಟೆ",
+                    short_name: "ನಮ್ಮ ಗ್ರಾಮ",
+                    description: "ನಮ್ಮ ಹಳ್ಳಿಯಿಂದ ನಗರದವರೆಗೆ ರೈತರು, ನರ್ಸರಿಗಳು ಮತ್ತು ಗ್ರಾಹಕರ ನೇರ ಮಾರುಕಟ್ಟೆ ಆಪ್",
+                    start_url: window.location.href,
+                    display: "standalone",
+                    background_color: "#064e3b",
+                    theme_color: "#064e3b",
+                    icons: [
+                        { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+                        { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(blob);
+                const linkEl = document.getElementById('pwaManifestLink');
+                if (linkEl) linkEl.setAttribute('href', manifestUrl);
+            } catch (e) {
+                console.warn("PWA manifest setup:", e);
+            }
+        })();
+
+        // Listen for Chrome's Native App Install Prompt
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+        });
+
+        window.triggerInstallApp = async function() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    showToast("ನಮ್ಮ ಗ್ರಾಮ ಆಪ್ ನಿಮ್ಮ ಮೊಬೈಲ್‌ಗೆ ಇನ್‌ಸ್ಟಾಲ್ ಆಗುತ್ತಿದೆ!");
+                }
+                deferredInstallPrompt = null;
+            } else {
+                const modal = document.getElementById('installGuideModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        };
+
+        window.closeInstallGuide = function() {
+            const modal = document.getElementById('installGuideModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.shareAppWhatsApp = function() {
+            const appLink = window.location.href;
+            const shareMsg = encodeURIComponent(`ನಮಸ್ಕಾರ! ನಮ್ಮ ಊರಿನ *ನಮ್ಮ ಗ್ರಾಮ (Namma Grama)* ಆಪ್ ಬಳಸಿ. ನರ್ಸರಿ ಗಿಡಗಳು, ಹಸು, ತರಕಾರಿ, ಹಾಲು ಮತ್ತು ಕೃಷಿ ಸೇವೆಗಳನ್ನು ಉಚಿತವಾಗಿ ಪೋಸ್ಟ್ ಮಾಡಿ ಅಥವಾ ಖರೀದಿಸಿ.\n\nಆಪ್ ಲಿಂಕ್: ${appLink}`);
+            window.open(`https://wa.me/?text=${shareMsg}`, '_blank');
+        };
+
+        window.onTalukChange = function() {
+            const taluk = document.getElementById('talukFilter').value;
+            const panSelect = document.getElementById('panchayatFilter');
+            panSelect.innerHTML = '<option value="all">🏘️ ಎಲ್ಲಾ ಗ್ರಾಮ ಪಂಚಾಯಿತಿ / ಊರು</option>';
+
+            if (taluk !== 'all' && talukPanchayatMap[taluk]) {
+                talukPanchayatMap[taluk].forEach(p => {
+                    const opt = document.createElement('option');
+                    opt.value = p;
+                    opt.textContent = `${p} (${taluk})`;
+                    panSelect.appendChild(opt);
+                });
+            } else {
+                Object.keys(talukPanchayatMap).forEach(t => {
+                    talukPanchayatMap[t].forEach(p => {
+                        const opt = document.createElement('option');
+                        opt.value = p;
+                        opt.textContent = `${p} (${t})`;
+                        panSelect.appendChild(opt);
+                    });
+                });
+            }
+            filterListings();
+        };
+
+        window.setRadiusQuick = function(radVal, btnEl) {
+// ... existing code ...
+        window.selectPremiumPlan = function(amount, label, btnElement) {
+            selectedPlanAmount = amount;
+            selectedPlanLabel = label;
+
+            document.getElementById('displayPayAmount').innerText = `₹${amount}`;
+            document.getElementById('selectedPlanDesc').innerText = `ಆಯ್ಕೆಯಾದ ಪ್ಲಾನ್: ₹${amount} (${label} ಜಾಹೀರಾತು)`;
+
+            const upiUri = `upi://pay?pa=${ADMIN_UPI}&pn=NammaGrama&am=${amount}&cu=INR`;
+            const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiUri)}`;
+            document.getElementById('upiQrImage').src = qrApiUrl;
+
+            document.querySelectorAll('.plan-amt-btn').forEach(btn => {
+// ... existing code ...
+                closeModal();
+                document.getElementById('listingForm').reset();
+                toggleUpiSection(false);
+                showToast(isFeatured ? `ಪ್ರೀಮಿಯಂ ಪೋಸ್ಟ್ (₹${selectedPlanAmount}) ನಮ್ಮ ಗ್ರಾಮದಲ್ಲಿ ಲೈವ್ ಆಗಿದೆ!` : "ನಿಮ್ಮ ಉಚಿತ ಜಾಹೀರಾತು ನಮ್ಮ ಗ್ರಾಮದಲ್ಲಿ ಲೈವ್ ಆಗಿದೆ!");
+            } catch (err) {
+                console.error("Error adding document:", err);
+                allListings.unshift({ id: 'local-' + Date.now(), ...newItem });
+                filterListings();
+                closeModal();
+                showToast("ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ಸೇರಿಸಲಾಗಿದೆ!");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "ನಮ್ಮ ಗ್ರಾಮದಲ್ಲಿ ಪ್ರಕಟಿಸಿ";
+            }
+        };
+<!-- ... existing code ... -->
+``````html
+<!-- ... existing code ... -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ನಮ್ಮ ಗ್ರಾಮ (Namma Grama) - ಹಳ್ಳಿಯಿಂದ ನಗರದವರೆಗೆ ನೇರ ಮಾರುಕಟ್ಟೆ</title>
+    <!-- PWA App Meta Tags for Mobile Home Screen Install -->
+    <meta name="theme-color" content="#064e3b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ನಮ್ಮ ಗ್ರಾಮ">
+    <link id="pwaManifestLink" rel="manifest" href="">
+    <script src="https://cdn.tailwindcss.com"></script>
+<!-- ... existing code ... -->
+    <style>
+        body { 
+            font-family: 'Noto Sans Kannada', sans-serif; 
+            background-color: #f2f7f3;
+            background-image: radial-gradient(#d1fae5 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes pulse-border {
+            0%, 100% { border-color: #f59e0b; box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.35); }
+            50% { border-color: #d97706; box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+        }
+        .featured-card { animation: pulse-border 2.5s infinite; }
+    </style>
+</head>
+<body class="text-gray-800 pb-20">
+
+    <!-- Super Brand Header: ನಮ್ಮ ಗ್ರಾಮ (Namma Grama) -->
+    <header class="bg-gradient-to-br from-emerald-950 via-green-900 to-teal-900 text-white shadow-xl sticky top-0 z-40 border-b-2 border-amber-400/60">
+        <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Logo & Name -->
+            <div class="flex items-center space-x-3">
+                <!-- Custom Village Attraction SVG Logo for ನಮ್ಮ ಗ್ರಾಮ -->
+                <div class="w-13 h-13 rounded-2xl bg-gradient-to-tr from-amber-400 via-yellow-300 to-emerald-400 p-0.5 shadow-lg shrink-0">
+                    <div class="w-full h-full bg-emerald-950 rounded-[14px] flex items-center justify-center relative overflow-hidden p-1">
+                        <svg viewBox="0 0 64 64" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Morning Village Sun -->
+                            <circle cx="44" cy="18" r="8" fill="#FBBF24"/>
+                            <!-- Green Village Hills -->
+                            <path d="M4 46C14 32 28 32 40 46H4Z" fill="#059669"/>
+                            <path d="M24 46C36 30 50 30 60 46H24Z" fill="#10B981"/>
+                            <!-- Village Home / Hut -->
+                            <path d="M16 44V35L23 29L30 35V44H16Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+                            <path d="M14 36L23 28L32 36" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="21" y="38" width="4" height="6" fill="#92400E"/>
+                            <!-- Green Crop / Sprout -->
+                            <path d="M44 45V33M44 38C39 38 36 34 36 30C40 30 44 33 44 38ZM44 36C49 36 52 32 52 28C48 28 44 31 44 36Z" fill="#34D399" stroke="#ECFDF5" stroke-width="1.2"/>
+                            <!-- Golden Path -->
+                            <path d="M6 48H58" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xl sm:text-2xl font-black tracking-tight bg-gradient-to-r from-white via-amber-100 to-amber-300 bg-clip-text text-transparent">
+                            ನಮ್ಮ ಗ್ರಾಮ
+                        </h1>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider bg-amber-400 text-emerald-950 px-2 py-0.5 rounded-md shadow-xs">
+                            Namma Grama
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-0.5">
+                        <span class="inline-flex items-center gap-1 text-[11px] bg-emerald-900/90 text-emerald-200 px-2 py-0.5 rounded-full border border-emerald-500/40">
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-ping"></span> ಲೈವ್ ಸಂತೆ
+                        </span>
+                        <p class="text-xs text-emerald-100 font-medium">ನಮ್ಮ ಹಳ್ಳಿಯಿಂದ ನಗರದವರೆಗೆ ನೇರ ವ್ಯಾಪಾರ</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2">
+                <button id="installAppBtn" onclick="triggerInstallApp()" class="bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold px-3 py-2.5 rounded-xl text-xs flex items-center gap-1.5 shadow-md transition">
+                    <i class="fa-solid fa-download"></i> <span>ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್</span>
+                </button>
+                <button onclick="openBannerModal()" class="hidden md:flex bg-emerald-900/90 hover:bg-emerald-950 text-amber-300 border border-amber-400/50 font-semibold px-3 py-2.5 rounded-xl text-xs items-center gap-1.5 transition">
+                    <i class="fa-solid fa-crown"></i> ಬ್ರ್ಯಾಂಡ್ ಜಾಹೀರಾತು
+                </button>
+                <button onclick="openModal('free')" class="bg-white hover:bg-emerald-50 text-emerald-900 font-bold px-3.5 py-2.5 rounded-xl shadow-md flex items-center space-x-1.5 transition transform active:scale-95 text-xs sm:text-sm border border-emerald-200">
+                    <i class="fa-solid fa-circle-plus text-emerald-600"></i>
+                    <span>ಉಚಿತ ಪೋಸ್ಟ್</span>
+                </button>
+                <button onclick="openModal('featured')" class="bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-500 hover:to-yellow-600 text-gray-950 font-extrabold px-3.5 py-2.5 rounded-xl shadow-md flex items-center space-x-1.5 transition transform active:scale-95 text-xs sm:text-sm">
+                    <i class="fa-solid fa-star text-amber-900"></i>
+                    <span>ಪ್ರೀಮಿಯಂ</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search & Village/Town/City Filter Bar -->
+        <div class="max-w-5xl mx-auto px-4 pb-3.5 space-y-2.5">
+            <!-- Search Input -->
+            <div class="relative w-full">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-400"></i>
+                <input type="text" id="searchInput" onkeyup="filterListings()" placeholder="ಹುಡುಕಿ: ತೆಂಗಿನ ಸಸಿ, ಹಸು, ತರಕಾರಿ, ಹಾಲು, ಟ್ರ್ಯಾಕ್ಟರ್, ಸೇವೆಗಳು..." class="w-full pl-10 pr-4 py-2.5 rounded-xl text-gray-800 bg-white/95 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm shadow-inner">
+            </div>
+
+            <!-- Taluk, Gram Panchayat & Radius Filter Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <!-- Taluk Selector -->
+                <div class="relative">
+                    <select id="talukFilter" onchange="onTalukChange()" class="w-full py-2.5 px-3 rounded-xl text-gray-800 bg-white/95 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner">
+                        <option value="all">🏛️ ಎಲ್ಲಾ ತಾಲೂಕು (All Taluks)</option>
+                        <option value="ತಿಪಟೂರು">ತಿಪಟೂರು ತಾಲೂಕು (Tiptur)</option>
+                        <option value="ಗುಬ್ಬಿ">ಗುಬ್ಬಿ ತಾಲೂಕು (Gubbi)</option>
+                        <option value="ತುಮಕೂರು">ತುಮಕೂರು ತಾಲೂಕು (Tumakuru)</option>
+                        <option value="ಕುಣಿಗಲ್">ಕುಣಿಗಲ್ ತಾಲೂಕು (Kunigal)</option>
+                        <option value="ಚಿಕ್ಕನಾಯಕನಹಳ್ಳಿ">ಚಿಕ್ಕನಾಯಕನಹಳ್ಳಿ (C.N. Halli)</option>
+                        <option value="ಇತರೆ">ಇತರೆ ತಾಲೂಕು</option>
+                    </select>
+                </div>
+
+                <!-- Gram Panchayat / Village Selector -->
+                <div class="relative">
+                    <select id="panchayatFilter" onchange="filterListings()" class="w-full py-2.5 px-3 rounded-xl text-gray-800 bg-white/95 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner">
+                        <option value="all">🏘️ ಎಲ್ಲಾ ಗ್ರಾಮ ಪಂಚಾಯಿತಿ / ಊರು</option>
+                        <option value="ಪರ್ವಗೊಂಡನಹಳ್ಳಿ">ಪರ್ವಗೊಂಡನಹಳ್ಳಿ (ತಿಪಟೂರು)</option>
+                        <option value="ನೊಣವಿನಕೆರೆ">ನೊಣವಿನಕೆರೆ ಗ್ರಾ.ಪಂ</option>
+                        <option value="ಹೊನ್ನವಳ್ಳಿ">ಹೊನ್ನವಳ್ಳಿ ಗ್ರಾ.ಪಂ</option>
+                        <option value="ಕಿಬ್ಬನಹಳ್ಳಿ">ಕಿಬ್ಬನಹಳ್ಳಿ ಗ್ರಾ.ಪಂ</option>
+                        <option value="ಚೇಳೂರು">ಚೇಳೂರು ಗ್ರಾ.ಪಂ (ಗುಬ್ಬಿ)</option>
+                        <option value="ನಿಟ್ಟೂರು">ನಿಟ್ಟೂರು ಗ್ರಾ.ಪಂ (ಗುಬ್ಬಿ)</option>
+                        <option value="ಕಡಬ">ಕಡಬ ಗ್ರಾ.ಪಂ (ಗುಬ್ಬಿ)</option>
+                        <option value="ತುಮಕೂರು ನಗರ">ತುಮಕೂರು ನಗರ</option>
+                    </select>
+                </div>
+
+                <!-- Radius / Distance Extend Selector (1km, 2km, 3km...) -->
+                <div class="relative">
+                    <select id="radiusFilter" onchange="filterListings()" class="w-full py-2.5 px-3 rounded-xl text-emerald-950 bg-amber-300 font-extrabold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-white shadow-inner">
+                        <option value="all">📍 ಸುತ್ತಮುತ್ತಲಿನ ವ್ಯಾಪ್ತಿ: ಎಲ್ಲಾ ದೂರ</option>
+                        <option value="1">📍 1 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (1 km)</option>
+                        <option value="2">📍 2 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (2 km)</option>
+                        <option value="3">📍 3 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (3 km)</option>
+                        <option value="5">📍 5 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (5 km)</option>
+                        <option value="10">📍 10 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (10 km)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Quick 1km, 2km, 3km Village Extend Pills -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+                <span class="text-[11px] text-amber-200 font-bold whitespace-nowrap mr-1">ತ್ವರಿತ ದೂರ ವಿಸ್ತರಣೆ:</span>
+                <button type="button" onclick="setRadiusQuick('all', this)" class="rad-pill bg-amber-400 text-emerald-950 font-extrabold text-[11px] px-2.5 py-1 rounded-full whitespace-nowrap transition">ಎಲ್ಲಾ</button>
+                <button type="button" onclick="setRadiusQuick('1', this)" class="rad-pill bg-emerald-900/80 hover:bg-emerald-800 text-white font-bold text-[11px] px-2.5 py-1 rounded-full border border-emerald-600/60 whitespace-nowrap transition">1 ಕಿ.ಮೀ</button>
+                <button type="button" onclick="setRadiusQuick('2', this)" class="rad-pill bg-emerald-900/80 hover:bg-emerald-800 text-white font-bold text-[11px] px-2.5 py-1 rounded-full border border-emerald-600/60 whitespace-nowrap transition">2 ಕಿ.ಮೀ</button>
+                <button type="button" onclick="setRadiusQuick('3', this)" class="rad-pill bg-emerald-900/80 hover:bg-emerald-800 text-white font-bold text-[11px] px-2.5 py-1 rounded-full border border-emerald-600/60 whitespace-nowrap transition">3 ಕಿ.ಮೀ</button>
+                <button type="button" onclick="setRadiusQuick('5', this)" class="rad-pill bg-emerald-900/80 hover:bg-emerald-800 text-white font-bold text-[11px] px-2.5 py-1 rounded-full border border-emerald-600/60 whitespace-nowrap transition">5 ಕಿ.ಮೀ</button>
+                <button type="button" onclick="setRadiusQuick('10', this)" class="rad-pill bg-emerald-900/80 hover:bg-emerald-800 text-white font-bold text-[11px] px-2.5 py-1 rounded-full border border-emerald-600/60 whitespace-nowrap transition">10 ಕಿ.ಮೀ</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Brand Reach Banner (Village -> Town -> City) & App Install Strip -->
+    <div class="max-w-5xl mx-auto px-4 pt-3.5 space-y-3">
+        <!-- Village Attraction Welcome Hero Card -->
+        <div class="bg-gradient-to-r from-emerald-800 via-green-800 to-teal-800 text-white rounded-2xl p-4 shadow-md border border-emerald-600/50 relative overflow-hidden">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 relative z-10">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1.5">
+                        <span>🌾 ನಮ್ಮ ಹಳ್ಳಿ • ನಮ್ಮ ಹೆಮ್ಮೆ • ನಮ್ಮ ಮಾರುಕಟ್ಟೆ</span>
+                    </div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-white leading-snug">
+                        ನಮ್ಮ ಗ್ರಾಮ ಆಪ್‌ಗೆ ಸುಸ್ವಾಗತ! ಸುತ್ತಮುತ್ತಲಿನ 1, 2, 3 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿಯಲ್ಲಿ ಏನಿದೆ ಎಂದು ತಕ್ಷಣ ನೋಡಿ.
+                    </h2>
+                    <p class="text-xs text-emerald-100 mt-1">
+                        ನಿಮ್ಮ ನರ್ಸರಿ ಗಿಡಗಳು, ಹಸು, ಹಾಲು, ತರಕಾರಿ ಅಥವಾ ಟ್ರ್ಯಾಕ್ಟರ್ ಸೇವೆಯನ್ನು ಉಚಿತವಾಗಿ ಪೋಸ್ಟ್ ಮಾಡಿ ನೇರವಾಗಿ ಗ್ರಾಹಕರಿಗೆ ತಲುಪಿಸಿ.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+                    <button onclick="triggerInstallApp()" class="flex-1 sm:flex-initial bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-solid fa-cloud-arrow-down"></i> <span>ಆಪ್ ಡೌನ್‌ಲೋಡ್</span>
+                    </button>
+                    <button onclick="shareAppWhatsApp()" class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs px-3.5 py-2.5 rounded-xl shadow flex items-center gap-1.5 transition whitespace-nowrap">
+                        <i class="fa-brands fa-whatsapp text-sm"></i> <span>ಶೇರ್ ಮಾಡಿ</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white border border-emerald-200 rounded-2xl px-4 py-2.5 shadow-xs flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600">
+            <div class="flex items-center gap-2 font-semibold text-emerald-900">
+                <span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-md">🌾 ಹಳ್ಳಿ</span>
+                <i class="fa-solid fa-arrow-right text-amber-500"></i>
+                <span class="bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-md">🏘️ ಪಟ್ಟಣ</span>
+                <i class="fa-solid fa-arrow-right text-amber-500"></i>
+                <span class="bg-blue-100 text-blue-900 px-2.5 py-0.5 rounded-md">🏙️ ನಗರ</span>
+                <span class="hidden sm:inline text-gray-500 font-normal ml-1">— ಮಧ್ಯವರ್ತಿಗಳಿಲ್ಲದೆ ನೇರ ಸಂಪರ್ಕ</span>
+            </div>
+            <div class="text-[11px] font-bold text-emerald-700">
+                <i class="fa-solid fa-shield-halved text-amber-500 mr-1"></i> ನಮ್ಮ ಗ್ರಾಮ ನಂಬಿಕಸ್ಥ ಬ್ರ್ಯಾಂಡ್
+            </div>
+        </div>
+    </div>
+
+    <!-- Sponsored Local Business Banner -->
+<!-- ... existing code ... -->
+    <!-- Main Listings Grid -->
+    <main class="max-w-5xl mx-auto px-4 mt-3">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+            <h2 class="text-lg font-bold text-gray-800" id="resultsCount">ಲಭ್ಯವಿರುವ ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಸೇವೆಗಳು</h2>
+            <div class="flex items-center gap-2">
+                <span id="liveStatusText" class="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full font-semibold">
+                    <i class="fa-solid fa-bolt text-amber-500"></i> ನಮ್ಮ ಗ್ರಾಮ ಲೈವ್ ನೆಟ್‌ವರ್ಕ್
+                </span>
+            </div>
+        </div>
+
+        <!-- Grid Container -->
+<!-- ... existing code ... -->
+    <!-- Brand Footer -->
+    <footer class="max-w-5xl mx-auto px-4 mt-12 pt-6 border-t border-emerald-200 text-center text-xs text-gray-600">
+        <div class="flex items-center justify-center gap-2 font-extrabold text-emerald-900 text-sm mb-1">
+            <span>🌾 ನಮ್ಮ ಗ್ರಾಮ (Namma Grama)</span>
+            <span class="text-amber-500">•</span>
+            <span>ಹಳ್ಳಿಯಿಂದ ನಗರದವರೆಗೆ</span>
+        </div>
+        <p>ರೈತರು, ನರ್ಸರಿಗಳು, ಪಶುಪಾಲಕರು ಮತ್ತು ಗ್ರಾಹಕರ ನೇರ ಸಂಪರ್ಕ ವೇದಿಕೆ</p>
+        <p class="mt-1">ಸಹಾಯವಾಣಿ & ಜಾಹೀರಾತು ಸಂಪರ್ಕ: <a href="tel:9591649831" class="text-emerald-700 font-bold underline">9591649831</a></p>
+    </footer>
+
+    <!-- Add New Item Modal -->
+    <div id="addModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative my-8">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-xl font-bold text-emerald-900 flex items-center gap-2">
+                    <i class="fa-solid fa-bullhorn text-amber-500"></i> ನಮ್ಮ ಗ್ರಾಮ: ಹೊಸ ಜಾಹೀರಾತು ಸೇರಿಸಿ
+                </h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">&times;</button>
+            </div>
+<!-- ... existing code ... -->
+                        <!-- Dynamic QR Code Scanner & UPI Copy Box -->
+                        <div class="bg-white p-3 rounded-xl border border-amber-300 flex flex-col sm:flex-row items-center gap-3">
+                            <div class="bg-white p-1.5 rounded-lg border-2 border-emerald-600 shrink-0 shadow-xs text-center">
+                                <img id="upiQrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi%3A%2F%2Fpay%3Fpa%3Dchethanps1%40ybl%26pn%3DNammaGrama%26am%3D49%26cu%3DINR" alt="UPI QR Scanner" class="w-28 h-28 mx-auto rounded" onerror="this.src='https://placehold.co/130x130/10b981/ffffff?text=Scan+UPI+QR'">
+                                <span class="text-[10px] font-bold text-emerald-800 block mt-1">ಸ್ಕ್ಯಾನ್ ಮಾಡಿ (Scan QR)</span>
+                            </div>
+<!-- ... existing code ... -->
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeModal()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 rounded-xl transition">ರದ್ದುಮಾಡಿ</button>
+                    <button type="submit" id="submitBtn" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl shadow-md transition">ನಮ್ಮ ಗ್ರಾಮದಲ್ಲಿ ಪ್ರಕಟಿಸಿ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Banner Ad Inquiry Modal -->
+    <div id="bannerModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-lg font-bold text-amber-800 flex items-center gap-2">
+                    <i class="fa-solid fa-crown text-amber-500"></i> ನಮ್ಮ ಗ್ರಾಮ ಬ್ರ್ಯಾಂಡ್ ಜಾಹೀರಾತು
+                </h3>
+                <button onclick="closeBannerModal()" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">&times;</button>
+            </div>
+            <p class="text-sm text-gray-600 mb-3">
+                ನಿಮ್ಮ ಗೊಬ್ಬರದ ಅಂಗಡಿ, ಪಶು ಆಹಾರ ಕೇಂದ್ರ, ನರ್ಸರಿ ಅಥವಾ ವ್ಯಾಪಾರವನ್ನು ನಮ್ಮ ತಾಲೂಕು ಮತ್ತು ಗ್ರಾಮ ಪಂಚಾಯಿತಿಯ ಸಾವಿರಾರು ರೈತರಿಗೆ ತಲುಪಿಸಿ!
+            </p>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs space-y-1.5 mb-4">
+                <p class="font-bold text-amber-900">ಬ್ಯಾನರ್ ಜಾಹೀರಾತು ದರ: ₹499 / ತಿಂಗಳಿಗೆ</p>
+                <p class="text-gray-700">• ಆಪ್‌ನ ಮೇಲ್ಭಾಗದಲ್ಲಿ ನಿರಂತರವಾಗಿ ಕಾಣಿಸುತ್ತದೆ.</p>
+                <p class="text-gray-700">• ನೇರವಾಗಿ ನಿಮ್ಮ ಅಂಗಡಿಗೆ ಕರೆ ಮಾಡುವ ಬಟನ್ ಇರುತ್ತದೆ.</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="closeBannerModal()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 rounded-xl text-sm">ಮುಚ್ಚಿ</button>
+                <a href="https://wa.me/919591649831?text=ನಮಸ್ಕಾರ,%20ನಮ್ಮ%20ಅಂಗಡಿ/ಬ್ರ್ಯಾಂಡ್%20ಜಾಹೀರಾತನ್ನು%20ನಮ್ಮ%20ಗ್ರಾಮ%20ಆಪ್‌ನಲ್ಲಿ%20ಹಾಕಲು%20ಬಯಸುತ್ತೇವೆ." target="_blank" class="flex-1 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold py-2.5 rounded-xl text-sm text-center flex items-center justify-center gap-1.5 shadow-sm">
+                    <i class="fa-brands fa-whatsapp text-base"></i> ವಾಟ್ಸಾಪ್ ಸಂಪರ್ಕ
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Install Guide Modal (For Chrome / iPhone Users) -->
+    <div id="installGuideModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-lg font-bold text-emerald-900 flex items-center gap-2">
+                    <i class="fa-solid fa-mobile-screen-button text-emerald-600"></i> ನಮ್ಮ ಗ್ರಾಮ ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ವಿಧಾನ
+                </h3>
+                <button onclick="closeInstallGuide()" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">&times;</button>
+            </div>
+            <div class="space-y-3 text-sm text-gray-700">
+                <p class="font-semibold text-emerald-800">ನಿಮ್ಮ ಮೊಬೈಲ್‌ನಲ್ಲಿ ಈ ಆಪ್ ಅನ್ನು 2 ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು:</p>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-2 text-xs">
+                    <p><strong>1. Android (Chrome ಬ್ರೌಸರ್):</strong> ಬಲಭಾಗದ ಮೇಲ್ಭಾಗದಲ್ಲಿರುವ <strong>⋮ (3 ಚುಕ್ಕೆಗಳು)</strong> ಒತ್ತಿ ➔ <strong>"Add to Home screen"</strong> ಅಥವಾ <strong>"Install app"</strong> ಆಯ್ಕೆ ಮಾಡಿ.</p>
+                    <p><strong>2. iPhone (Safari):</strong> ಕೆಳಭಾಗದಲ್ಲಿರುವ <strong>Share (⬆️)</strong> ಬಟನ್ ಒತ್ತಿ ➔ <strong>"Add to Home Screen"</strong> ಒತ್ತಿ.</p>
+                </div>
+                <p class="text-xs text-gray-500">ಇದರಿಂದ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ <strong>ನಮ್ಮ ಗ್ರಾಮ (Namma Grama)</strong> ಲೋಗೋ ಸಹಿತ ಆಪ್ ಐಕಾನ್ ಸಿದ್ಧವಾಗುತ್ತದೆ!</p>
+            </div>
+            <div class="mt-5 flex gap-2">
+                <button onclick="closeInstallGuide()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl text-sm">ಸರಿ, ಅರ್ಥವಾಯಿತು</button>
+            </div>
+        </div>
+    </div>
+<!-- ... existing code ... -->
+        let currentUser = null;
+        let deferredInstallPrompt = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'nammagrama-market';
+        const ADMIN_UPI = 'chethanps1@ybl';
+
+        // Setup Dynamic PWA Web App Manifest for Chrome / Android Home Screen Install
+        (function setupPwaManifest() {
+            try {
+                const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#064e3b"/><circle cx="132" cy="54" r="24" fill="#FBBF24"/><path d="M12 138C42 96 84 96 120 138H12Z" fill="#059669"/><path d="M72 138C108 90 150 90 180 138H72Z" fill="#10B981"/><path d="M48 132V105L69 87L90 105V132H48Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="4"/><path d="M18 144H174" stroke="#FBBF24" stroke-width="9" stroke-linecap="round"/></svg>`;
+                const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+                const manifest = {
+                    name: "ನಮ್ಮ ಗ್ರಾಮ (Namma Grama) - ಸ್ಥಳೀಯ ಮಾರುಕಟ್ಟೆ",
+                    short_name: "ನಮ್ಮ ಗ್ರಾಮ",
+                    description: "ನಮ್ಮ ಹಳ್ಳಿಯಿಂದ ನಗರದವರೆಗೆ ರೈತರು, ನರ್ಸರಿಗಳು ಮತ್ತು ಗ್ರಾಹಕರ ನೇರ ಮಾರುಕಟ್ಟೆ ಆಪ್",
+                    start_url: window.location.href,
+                    display: "standalone",
+                    background_color: "#064e3b",
+                    theme_color: "#064e3b",
+                    icons: [
+                        { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+                        { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(blob);
+                const linkEl = document.getElementById('pwaManifestLink');
+                if (linkEl) linkEl.setAttribute('href', manifestUrl);
+            } catch (e) {
+                console.warn("PWA manifest setup:", e);
+            }
+        })();
+
+        // Listen for Chrome's Native App Install Prompt
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+        });
+
+        window.triggerInstallApp = async function() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    showToast("ನಮ್ಮ ಗ್ರಾಮ ಆಪ್ ನಿಮ್ಮ ಮೊಬೈಲ್‌ಗೆ ಇನ್‌ಸ್ಟಾಲ್ ಆಗುತ್ತಿದೆ!");
+                }
+                deferredInstallPrompt = null;
+            } else {
+                const modal = document.getElementById('installGuideModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        };
+
+        window.closeInstallGuide = function() {
+            const modal = document.getElementById('installGuideModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.shareAppWhatsApp = function() {
+            const appLink = window.location.href;
+            const shareMsg = encodeURIComponent(`ನಮಸ್ಕಾರ! ನಮ್ಮ ಊರಿನ *ನಮ್ಮ ಗ್ರಾಮ (Namma Grama)* ಆಪ್ ಬಳಸಿ. ನರ್ಸರಿ ಗಿಡಗಳು, ಹಸು, ತರಕಾರಿ, ಹಾಲು ಮತ್ತು ಕೃಷಿ ಸೇವೆಗಳನ್ನು ಉಚಿತವಾಗಿ ಪೋಸ್ಟ್ ಮಾಡಿ ಅಥವಾ ಖರೀದಿಸಿ.\n\nಆಪ್ ಲಿಂಕ್: ${appLink}`);
+            window.open(`https://wa.me/?text=${shareMsg}`, '_blank');
+        };
+
+        window.onTalukChange = function() {
+            const taluk = document.getElementById('talukFilter').value;
+            const panSelect = document.getElementById('panchayatFilter');
+            panSelect.innerHTML = '<option value="all">🏘️ ಎಲ್ಲಾ ಗ್ರಾಮ ಪಂಚಾಯಿತಿ / ಊರು</option>';
+
+            if (taluk !== 'all' && talukPanchayatMap[taluk]) {
+                talukPanchayatMap[taluk].forEach(p => {
+                    const opt = document.createElement('option');
+                    opt.value = p;
+                    opt.textContent = `${p} (${taluk})`;
+                    panSelect.appendChild(opt);
+                });
+            } else {
+                Object.keys(talukPanchayatMap).forEach(t => {
+                    talukPanchayatMap[t].forEach(p => {
+                        const opt = document.createElement('option');
+                        opt.value = p;
+                        opt.textContent = `${p} (${t})`;
+                        panSelect.appendChild(opt);
+                    });
+                });
+            }
+            filterListings();
+        };
+
+        window.setRadiusQuick = function(radVal, btnEl) {
+// ... existing code ...
+        window.selectPremiumPlan = function(amount, label, btnElement) {
+            selectedPlanAmount = amount;
+            selectedPlanLabel = label;
+
+            document.getElementById('displayPayAmount').innerText = `₹${amount}`;
+            document.getElementById('selectedPlanDesc').innerText = `ಆಯ್ಕೆಯಾದ ಪ್ಲಾನ್: ₹${amount} (${label} ಜಾಹೀರಾತು)`;
+
+            const upiUri = `upi://pay?pa=${ADMIN_UPI}&pn=NammaGrama&am=${amount}&cu=INR`;
+            const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiUri)}`;
+            document.getElementById('upiQrImage').src = qrApiUrl;
+
+            document.querySelectorAll('.plan-amt-btn').forEach(btn => {
+// ... existing code ...
+                closeModal();
+                document.getElementById('listingForm').reset();
+                toggleUpiSection(false);
+                showToast(isFeatured ? `ಪ್ರೀಮಿಯಂ ಪೋಸ್ಟ್ (₹${selectedPlanAmount}) ನಮ್ಮ ಗ್ರಾಮದಲ್ಲಿ ಲೈವ್ ಆಗಿದೆ!` : "ನಿಮ್ಮ ಉಚಿತ ಜಾಹೀರಾತು ನಮ್ಮ ಗ್ರಾಮದಲ್ಲಿ ಲೈವ್ ಆಗಿದೆ!");
+            } catch (err) {
+                console.error("Error adding document:", err);
+                allListings.unshift({ id: 'local-' + Date.now(), ...newItem });
+                filterListings();
+                closeModal();
+                showToast("ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ಸೇರಿಸಲಾಗಿದೆ!");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "ನಮ್ಮ ಗ್ರಾಮದಲ್ಲಿ ಪ್ರಕಟಿಸಿ";
+            }
+        };
+<!-- ... existing code ... -->
+```
